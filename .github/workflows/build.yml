@@ -73,6 +73,14 @@ jobs:
           </manifest>
           EOF
 
+      - name: Add the logo
+        run: |
+          if [ -f logo.png ]; then
+            mkdir -p app/src/main/res/drawable-nodpi
+            cp logo.png app/src/main/res/drawable-nodpi/logo.png
+            sed -i 's|<application |<application android:icon="@drawable/logo" |' app/src/main/AndroidManifest.xml
+          fi
+
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
